@@ -1,6 +1,7 @@
 package com.ic.OrderMS.service.impl;
 
 import com.ic.OrderMS.client.CustomerClient;
+import com.ic.OrderMS.client.NotificationClient;
 import com.ic.OrderMS.client.ProductClient;
 import com.ic.OrderMS.client.dto.CustomerExternalDTO;
 import com.ic.OrderMS.client.dto.ProductExternalDTO;
@@ -38,6 +39,7 @@ public class OrderServiceImpl implements OrderService {
     private final OrderMapper orderMapper;
     private final CustomerClient customerClient;
     private final ProductClient productClient;
+    private final NotificationClient notificationClient;
 
     @Override
     public OrderResponseDTO createOrder(OrderRequestDTO requestDTO) {
@@ -108,6 +110,12 @@ public class OrderServiceImpl implements OrderService {
 
         Order savedOrder = orderRepository.save(order);
         log.info("Orden creada exitosamente: {}", savedOrder.getOrderNumber());
+
+        // 5. Notificar al cliente por correo, a través de NotificationMS
+        String subject = "Confirmación de tu pedido " + savedOrder.getOrderNumber();
+        String body = "Hola " + customer.getDisplayName() + ", tu pedido " + savedOrder.getOrderNumber()
+                + " fue registrado correctamente. Total: S/ " + savedOrder.getTotalAmount();
+        notificationClient.sendOrderConfirmationEmail(customer.getEmail(), subject, body);
 
         return orderMapper.toResponseDTO(savedOrder);
     }

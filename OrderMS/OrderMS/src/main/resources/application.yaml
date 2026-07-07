@@ -34,3 +34,5 @@ services:
     url: http://localhost:8082
   product-ms:
     url: http://localhost:8081
+  notification-ms:
+    url: http://localhost:8084
