@@ -1,0 +1,565 @@
+================================================================
+  PRUEBAS DE LOS 3 MICROSERVICIOS - ORDEN DE EJECUCIÓN
+================================================================
+
+SERVICIOS QUE DEBEN ESTAR CORRIENDO:
+  ProductMS   → http://localhost:8081
+  CustomerMS  → http://localhost:8082
+  OrderMS     → http://localhost:8083
+
+DATOS PRECARGADOS EN ProductMS (usar estos IDs en los productos):
+  CATEGORÍAS:
+    1 = Procesadores          6 = Tarjetas Gráficas
+    2 = Monitores             7 = Placas Madre
+    3 = Impresoras            8 = Fuentes de Poder
+    4 = Memorias RAM          9 = Laptops
+    5 = Discos Sólidos SSD   10 = Periféricos
+
+  MARCAS:
+    1 = Intel    4 = Kingston   7 = Epson
+    2 = AMD      5 = HP         8 = LG
+    3 = Samsung  6 = ASUS       9 = Gigabyte
+                               10 = Lenovo
+
+================================================================
+  SECCIÓN 1: CREAR CLIENTES EN CustomerMS (:8082)
+  POST http://localhost:8082/api/v1/customers
+  Content-Type: application/json
+================================================================
+
+--- Cliente 1: Persona natural con DNI ---
+{
+  "documentType": "DNI",
+  "documentNumber": "45678912",
+  "customerType": "NATURAL",
+  "firstName": "Juan",
+  "lastName": "Pérez",
+  "email": "juan.perez@gmail.com",
+  "phone": "987654321",
+  "deliveryAddress": "Av. Javier Prado Este 1234, San Isidro, Lima",
+  "active": true
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será customerId: 1
+
+--------------------------------------------------------------
+
+--- Cliente 2: Persona natural con DNI ---
+{
+  "documentType": "DNI",
+  "documentNumber": "73291045",
+  "customerType": "NATURAL",
+  "firstName": "María",
+  "lastName": "García",
+  "email": "maria.garcia@outlook.com",
+  "phone": "956781234",
+  "deliveryAddress": "Jr. Los Pinos 456, Miraflores, Lima",
+  "active": true
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será customerId: 2
+
+--------------------------------------------------------------
+
+--- Cliente 3: Persona natural con Carné de Extranjería ---
+{
+  "documentType": "CE",
+  "documentNumber": "CE123456789",
+  "customerType": "NATURAL",
+  "firstName": "Carlos",
+  "lastName": "Ramírez",
+  "email": "c.ramirez@empresa.com",
+  "phone": "941123456",
+  "deliveryAddress": "Calle Las Begonias 789, San Borja, Lima",
+  "active": true
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será customerId: 3
+
+--------------------------------------------------------------
+
+--- Cliente 4: Empresa con RUC (JURIDICO) ---
+{
+  "documentType": "RUC",
+  "documentNumber": "20512345678",
+  "customerType": "JURIDICO",
+  "companyName": "Tech Solutions SAC",
+  "email": "compras@techsolutions.pe",
+  "phone": "016543210",
+  "deliveryAddress": "Av. República de Panamá 3535, Surquillo, Lima",
+  "active": true
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será customerId: 4
+
+--------------------------------------------------------------
+
+--- Cliente 5: Empresa INACTIVA (para probar error) ---
+{
+  "documentType": "RUC",
+  "documentNumber": "20698765432",
+  "customerType": "JURIDICO",
+  "companyName": "Distribuidora Lima SRL",
+  "email": "info@distribuidoralima.pe",
+  "phone": "014321987",
+  "deliveryAddress": "Av. Argentina 2560, Callao",
+  "active": false
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será customerId: 5
+(Este cliente inactivo se usará para demostrar el error 400)
+
+================================================================
+  SECCIÓN 2: CREAR PRODUCTOS EN ProductMS (:8081)
+  POST http://localhost:8081/api/v1/products
+  Content-Type: application/json
+================================================================
+
+--- Producto 1: Procesador Intel i7 ---
+{
+  "sku": "100000000001",
+  "name": "Core i7-13700K",
+  "description": "Procesador Intel 13va generación, 16 núcleos (8P+8E), socket LGA1700, hasta 5.4GHz",
+  "categoryId": 1,
+  "brandId": 1,
+  "model": "i7-13700K",
+  "price": 1250.00,
+  "stock": 15,
+  "warrantyMonths": 36,
+  "active": true
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será productId: 1
+
+--------------------------------------------------------------
+
+--- Producto 2: Procesador AMD Ryzen ---
+{
+  "sku": "100000000002",
+  "name": "Ryzen 5 7600X",
+  "description": "Procesador AMD serie 7000, 6 núcleos, socket AM5, hasta 5.3GHz",
+  "categoryId": 1,
+  "brandId": 2,
+  "model": "7600X",
+  "price": 890.00,
+  "stock": 20,
+  "warrantyMonths": 36,
+  "active": true
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será productId: 2
+
+--------------------------------------------------------------
+
+--- Producto 3: Disco Sólido Samsung ---
+{
+  "sku": "500000000001",
+  "name": "970 EVO Plus 1TB",
+  "description": "SSD NVMe M.2, lectura 3500 MB/s, escritura 3300 MB/s",
+  "categoryId": 5,
+  "brandId": 3,
+  "model": "MZ-V7S1T0BW",
+  "price": 320.00,
+  "stock": 30,
+  "warrantyMonths": 60,
+  "active": true
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será productId: 3
+
+--------------------------------------------------------------
+
+--- Producto 4: Memoria RAM Kingston ---
+{
+  "sku": "400000000001",
+  "name": "FURY Beast DDR5 16GB",
+  "description": "Módulo de memoria DDR5 4800MHz, CL38, color negro",
+  "categoryId": 4,
+  "brandId": 4,
+  "model": "KF548C38BB-16",
+  "price": 185.00,
+  "stock": 50,
+  "warrantyMonths": 24,
+  "active": true
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será productId: 4
+
+--------------------------------------------------------------
+
+--- Producto 5: Monitor LG ---
+{
+  "sku": "200000000001",
+  "name": "UltraGear 27GP850-B",
+  "description": "Monitor gaming 27 pulgadas, IPS, 2K 165Hz, 1ms, compatible G-Sync",
+  "categoryId": 2,
+  "brandId": 8,
+  "model": "27GP850-B",
+  "price": 1100.00,
+  "stock": 10,
+  "warrantyMonths": 12,
+  "active": true
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será productId: 5
+
+--------------------------------------------------------------
+
+--- Producto 6: Impresora Epson ---
+{
+  "sku": "300000000001",
+  "name": "EcoTank L3250",
+  "description": "Impresora multifuncional sistema tinta continua, WiFi, compatible con AirPrint",
+  "categoryId": 3,
+  "brandId": 7,
+  "model": "L3250",
+  "price": 580.00,
+  "stock": 8,
+  "warrantyMonths": 12,
+  "active": true
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será productId: 6
+
+--------------------------------------------------------------
+
+--- Producto 7: Laptop Lenovo ---
+{
+  "sku": "900000000001",
+  "name": "IdeaPad 5 Pro",
+  "description": "Laptop 14 pulgadas, Intel Core i5-12450H, 16GB RAM, 512GB SSD, pantalla 2.8K OLED",
+  "categoryId": 9,
+  "brandId": 10,
+  "model": "82SH0034LM",
+  "price": 3250.00,
+  "stock": 6,
+  "warrantyMonths": 12,
+  "active": true
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será productId: 7
+
+--------------------------------------------------------------
+
+--- Producto 8: Producto SIN STOCK e INACTIVO (para probar error) ---
+{
+  "sku": "600000000001",
+  "name": "RTX 4090 24GB",
+  "description": "Tarjeta gráfica NVIDIA GeForce RTX 4090, 24GB GDDR6X, DLSS 3",
+  "categoryId": 6,
+  "brandId": 6,
+  "model": "ROG-STRIX-RTX4090-O24G",
+  "price": 8500.00,
+  "stock": 0,
+  "warrantyMonths": 36,
+  "active": false
+}
+RESPUESTA ESPERADA: 201 Created
+GUARDA EL ID → será productId: 8
+(Producto inactivo sin stock, se usará para demostrar el error 400 en la orden)
+
+================================================================
+  SECCIÓN 3: CONSULTAS PREVIAS ANTES DE CREAR ÓRDENES
+================================================================
+
+--- Verificar que los clientes existen ---
+GET http://localhost:8082/api/v1/customers
+RESPUESTA ESPERADA: lista con los 5 clientes
+
+GET http://localhost:8082/api/v1/customers/type/NATURAL
+RESPUESTA ESPERADA: lista con 3 clientes (Juan, María, Carlos)
+
+GET http://localhost:8082/api/v1/customers/type/JURIDICO
+RESPUESTA ESPERADA: lista con 2 empresas
+
+GET http://localhost:8082/api/v1/customers/active
+RESPUESTA ESPERADA: lista con 4 clientes (Distribuidora Lima está inactiva)
+
+--- Verificar que los productos existen ---
+GET http://localhost:8081/api/v1/products
+RESPUESTA ESPERADA: lista con los 8 productos
+
+GET http://localhost:8081/api/v1/products/category/1
+RESPUESTA ESPERADA: 2 procesadores (Intel i7 y AMD Ryzen)
+
+GET http://localhost:8081/api/v1/products/active
+RESPUESTA ESPERADA: 7 productos (la RTX 4090 está inactiva)
+
+--- Verificar las marcas y categorías precargadas ---
+GET http://localhost:8081/api/v1/categories
+GET http://localhost:8081/api/v1/brands
+
+================================================================
+  SECCIÓN 4: CREAR ÓRDENES EN OrderMS (:8083)
+  POST http://localhost:8083/api/v1/orders
+  Content-Type: application/json
+================================================================
+
+--- Orden 1: Juan Pérez compra procesador + RAM ---
+{
+  "customerId": 1,
+  "notes": "Llamar antes de entregar al 987654321",
+  "details": [
+    { "productId": 1, "quantity": 1 },
+    { "productId": 4, "quantity": 2 }
+  ]
+}
+RESPUESTA ESPERADA: 201 Created
+  - orderNumber: ORD-XXXXXXXX-XXXXXXXX (generado automáticamente)
+  - customerName: "Juan Pérez"              ← snapshot de CustomerMS
+  - details[0].productName: "Core i7-13700K"  ← snapshot de ProductMS
+  - details[0].unitPrice: 1250.00              ← snapshot del precio actual
+  - details[0].subtotal: 1250.00 (1 × 1250)
+  - details[1].productName: "FURY Beast DDR5 16GB"
+  - details[1].subtotal: 370.00 (2 × 185)
+  - totalAmount: 1620.00
+  - status: "PENDIENTE"
+GUARDA EL ID → será orderId: 1
+
+--------------------------------------------------------------
+
+--- Orden 2: Tech Solutions SAC compra en cantidad (empresa) ---
+{
+  "customerId": 4,
+  "notes": "Factura a nombre de Tech Solutions SAC - RUC 20512345678",
+  "details": [
+    { "productId": 2, "quantity": 3 },
+    { "productId": 3, "quantity": 5 },
+    { "productId": 5, "quantity": 2 }
+  ]
+}
+RESPUESTA ESPERADA: 201 Created
+  - customerName: "Tech Solutions SAC"    ← nombre de empresa del snapshot
+  - details[0].subtotal: 2670.00 (3 × 890)
+  - details[1].subtotal: 1600.00 (5 × 320)
+  - details[2].subtotal: 2200.00 (2 × 1100)
+  - totalAmount: 6470.00
+GUARDA EL ID → será orderId: 2
+
+--------------------------------------------------------------
+
+--- Orden 3: María García compra impresora y laptop ---
+{
+  "customerId": 2,
+  "notes": "Entregar después de las 6pm",
+  "details": [
+    { "productId": 6, "quantity": 1 },
+    { "productId": 7, "quantity": 1 }
+  ]
+}
+RESPUESTA ESPERADA: 201 Created
+  - totalAmount: 3830.00 (580 + 3250)
+GUARDA EL ID → será orderId: 3
+
+================================================================
+  SECCIÓN 5: ESCENARIOS DE ERROR (para ver el manejo de excepciones)
+================================================================
+
+--- Error 1: Cliente INACTIVO → 400 Bad Request ---
+POST http://localhost:8083/api/v1/orders
+{
+  "customerId": 5,
+  "notes": "Esta orden debe fallar",
+  "details": [
+    { "productId": 1, "quantity": 1 }
+  ]
+}
+RESPUESTA ESPERADA: 400 Bad Request
+{
+  "message": "El cliente 'Distribuidora Lima SRL' no está activo",
+  "status": 400
+}
+
+--------------------------------------------------------------
+
+--- Error 2: Producto INACTIVO sin stock → 400 Bad Request ---
+POST http://localhost:8083/api/v1/orders
+{
+  "customerId": 1,
+  "notes": "Esta orden debe fallar",
+  "details": [
+    { "productId": 8, "quantity": 1 }
+  ]
+}
+RESPUESTA ESPERADA: 400 Bad Request
+{
+  "message": "El producto 'RTX 4090 24GB' no está disponible para la venta",
+  "status": 400
+}
+
+--------------------------------------------------------------
+
+--- Error 3: Stock INSUFICIENTE → 400 Bad Request ---
+POST http://localhost:8083/api/v1/orders
+{
+  "customerId": 1,
+  "notes": "Esta orden debe fallar por falta de stock",
+  "details": [
+    { "productId": 5, "quantity": 99 }
+  ]
+}
+RESPUESTA ESPERADA: 400 Bad Request
+{
+  "message": "Stock insuficiente para 'UltraGear 27GP850-B'. Disponible: 10, solicitado: 99",
+  "status": 400
+}
+
+--------------------------------------------------------------
+
+--- Error 4: Cliente que NO EXISTE → 404 Not Found ---
+POST http://localhost:8083/api/v1/orders
+{
+  "customerId": 999,
+  "notes": "Esta orden debe fallar",
+  "details": [
+    { "productId": 1, "quantity": 1 }
+  ]
+}
+RESPUESTA ESPERADA: 404 Not Found
+{
+  "message": "No se encontró el cliente con ID: 999 en CustomerMS",
+  "status": 404
+}
+
+--------------------------------------------------------------
+
+--- Error 5: Validación de campos vacíos → 400 Bad Request ---
+POST http://localhost:8083/api/v1/orders
+{
+  "customerId": null,
+  "details": []
+}
+RESPUESTA ESPERADA: 400 Bad Request
+{
+  "message": "Error de validación en los datos enviados",
+  "errors": {
+    "customerId": "El ID del cliente es obligatorio",
+    "details": "La orden debe tener al menos un producto"
+  },
+  "status": 400
+}
+
+================================================================
+  SECCIÓN 6: ACTUALIZAR ESTADOS DE LAS ÓRDENES
+  PATCH http://localhost:8083/api/v1/orders/{id}/status?status={ESTADO}
+================================================================
+
+--- Avanzar Orden 1: PENDIENTE → CONFIRMADO ---
+PATCH http://localhost:8083/api/v1/orders/1/status?status=CONFIRMADO
+RESPUESTA ESPERADA: 200 OK con status: "CONFIRMADO"
+
+--- Avanzar Orden 1: CONFIRMADO → EN_PROCESO ---
+PATCH http://localhost:8083/api/v1/orders/1/status?status=EN_PROCESO
+RESPUESTA ESPERADA: 200 OK con status: "EN_PROCESO"
+
+--- Avanzar Orden 1: EN_PROCESO → ENVIADO ---
+PATCH http://localhost:8083/api/v1/orders/1/status?status=ENVIADO
+RESPUESTA ESPERADA: 200 OK con status: "ENVIADO"
+
+--- Avanzar Orden 1: ENVIADO → ENTREGADO ---
+PATCH http://localhost:8083/api/v1/orders/1/status?status=ENTREGADO
+RESPUESTA ESPERADA: 200 OK con status: "ENTREGADO"
+
+--- Cancelar Orden 2 (aún en PENDIENTE) ---
+PATCH http://localhost:8083/api/v1/orders/2/status?status=CANCELADO
+RESPUESTA ESPERADA: 200 OK con status: "CANCELADO"
+
+--- Error: intentar cambiar estado de orden ENTREGADA → 400 ---
+PATCH http://localhost:8083/api/v1/orders/1/status?status=CANCELADO
+RESPUESTA ESPERADA: 400 Bad Request
+{
+  "message": "No se puede cambiar el estado de una orden ENTREGADO",
+  "status": 400
+}
+
+================================================================
+  SECCIÓN 7: CONSULTAS A LAS ÓRDENES
+================================================================
+
+--- Listar todas las órdenes ---
+GET http://localhost:8083/api/v1/orders
+
+--- Ver detalle de una orden específica ---
+GET http://localhost:8083/api/v1/orders/1
+GET http://localhost:8083/api/v1/orders/2
+GET http://localhost:8083/api/v1/orders/3
+
+--- Buscar por número de orden (reemplaza con el número real de la respuesta) ---
+GET http://localhost:8083/api/v1/orders/number/ORD-20240630-XXXXXXXX
+
+--- Ver todas las órdenes de un cliente ---
+GET http://localhost:8083/api/v1/orders/customer/1
+ESPERADO: las órdenes de Juan Pérez
+
+GET http://localhost:8083/api/v1/orders/customer/4
+ESPERADO: la orden de Tech Solutions SAC
+
+--- Ver órdenes por estado ---
+GET http://localhost:8083/api/v1/orders/status/PENDIENTE
+GET http://localhost:8083/api/v1/orders/status/ENTREGADO
+GET http://localhost:8083/api/v1/orders/status/CANCELADO
+
+================================================================
+  SECCIÓN 8: ELIMINAR ORDEN (solo si está en PENDIENTE)
+================================================================
+
+--- Eliminar Orden 3 (está en PENDIENTE) ---
+DELETE http://localhost:8083/api/v1/orders/3
+RESPUESTA ESPERADA: 204 No Content
+
+--- Error: intentar eliminar Orden 1 (ya está ENTREGADA) ---
+DELETE http://localhost:8083/api/v1/orders/1
+RESPUESTA ESPERADA: 400 Bad Request
+{
+  "message": "Solo se pueden eliminar órdenes en estado PENDIENTE",
+  "status": 400
+}
+
+================================================================
+  SECCIÓN 9: CONSULTAS ADICIONALES A CustomerMS y ProductMS
+================================================================
+
+--- Buscar cliente por documento ---
+GET http://localhost:8082/api/v1/customers/document/45678912
+
+--- Verificar si un documento ya existe ---
+GET http://localhost:8082/api/v1/customers/check-document?documentNumber=45678912
+RESPUESTA: true
+
+GET http://localhost:8082/api/v1/customers/check-document?documentNumber=99999999
+RESPUESTA: false
+
+--- Verificar si un email ya existe ---
+GET http://localhost:8082/api/v1/customers/check-email?email=juan.perez@gmail.com
+RESPUESTA: true
+
+--- Buscar producto por SKU ---
+GET http://localhost:8081/api/v1/products/sku/100000000001
+
+--- Verificar si un SKU ya existe ---
+GET http://localhost:8081/api/v1/products/check-sku?sku=100000000001
+RESPUESTA: true
+
+--- Listar productos por marca ---
+GET http://localhost:8081/api/v1/products/brand/1
+RESPUESTA ESPERADA: productos Intel (solo el i7-13700K)
+
+GET http://localhost:8081/api/v1/products/brand/3
+RESPUESTA ESPERADA: productos Samsung (solo el SSD)
+
+================================================================
+  RESUMEN DEL FLUJO COMPLETO DEMOSTRADO
+================================================================
+
+1. CustomerMS crea y gestiona los clientes de forma independiente
+2. ProductMS crea y gestiona los productos (con categorías y marcas precargadas)
+3. OrderMS:
+   a. Recibe la solicitud de orden con customerId y lista de productId+quantity
+   b. Llama a CustomerMS → valida que el cliente existe y está activo
+   c. Llama a ProductMS por cada producto → valida disponibilidad y stock
+   d. Captura snapshots (nombre, dirección, precio) en el momento de la orden
+   e. Calcula subtotales y totalAmount
+   f. Genera un número de orden único (ORD-YYYYMMDD-XXXXXXXX)
+   g. Persiste la orden y sus detalles en su propia base de datos
+   h. El precio queda congelado: si el precio del producto cambia luego,
+      la orden mantiene el precio original del momento de la compra
