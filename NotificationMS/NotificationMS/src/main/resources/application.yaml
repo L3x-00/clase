@@ -1,0 +1,22 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: NotificationMS
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    # Definir antes de ejecutar: variables de entorno MAIL_USERNAME y MAIL_APP_PASSWORD.
+    # El App Password se genera en https://myaccount.google.com/apppasswords
+    # (requiere verificacion en 2 pasos activada en la cuenta de Gmail).
+    # Los valores por defecto vacios permiten que la app arranque sin credenciales;
+    # el envio de correos fallara con un error claro hasta que se configuren.
+    username: ronla.angarita31@gmail.com
+    password: wwtajofixffmexkt
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true

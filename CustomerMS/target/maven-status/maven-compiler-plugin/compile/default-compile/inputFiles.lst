@@ -1,0 +1,16 @@
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\config\CorsConfig.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\config\GlobalExceptionHandler.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\controller\CustomerController.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\CustomerMsApplication.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\dto\request\CustomerRequestDTO.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\dto\response\CustomerResponseDTO.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\dto\response\ErrorResponseDTO.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\entity\Customer.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\enums\CustomerType.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\enums\DocumentType.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\exception\DuplicateResourceException.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\exception\ResourceNotFoundException.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\mapper\CustomerMapper.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\repository\CustomerRepository.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\service\CustomerService.java
+C:\Users\labc\Downloads\semana8\CustomerMS\src\main\java\com\ic\CustomerMS\service\impl\CustomerServiceImpl.java

@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -version)",
+      "Read(//c//**)",
+      "Bash(java -version)",
+      "Bash(export MVN_HOME=\"/c/Users/labc/.m2/wrapper/dists/apache-maven-3.9.16-bin/5grr65jo27hi51sujmtcldfovl/apache-maven-3.9.16\")",
+      "Bash(/c/Users/labc/.m2/wrapper/dists/apache-maven-3.9.16-bin/5grr65jo27hi51sujmtcldfovl/apache-maven-3.9.16/bin/mvn -v)",
+      "Bash(export MVN=\"/c/Users/labc/.m2/wrapper/dists/apache-maven-3.9.16-bin/5grr65jo27hi51sujmtcldfovl/apache-maven-3.9.16/bin/mvn\")",
+      "Bash(/c/Users/labc/.m2/wrapper/dists/apache-maven-3.9.16-bin/5grr65jo27hi51sujmtcldfovl/apache-maven-3.9.16/bin/mvn -q -o compile)",
+      "Bash(echo \"EXIT_CUSTOMER=$?\")",
+      "Bash(/c/Users/labc/.m2/wrapper/dists/apache-maven-3.9.16-bin/5grr65jo27hi51sujmtcldfovl/apache-maven-3.9.16/bin/mvn -q compile)",
+      "Bash(echo \"EXIT=$?\")",
+      "Bash(echo \"EXIT_PRODUCT=$?\")",
+      "Bash(echo \"EXIT_NOTIF=$?\")",
+      "Bash(echo \"EXIT_ORDER=$?\")",
+      "Bash(mkdir -p \"/c/Users/labc/AppData/Local/Temp/claude/C--Users-labc-Downloads-semana8/04b85549-fd29-4427-a557-e2583836765d/scratchpad/logs\")",
+      "Bash(nohup /c/Users/labc/.m2/wrapper/dists/apache-maven-3.9.16-bin/5grr65jo27hi51sujmtcldfovl/apache-maven-3.9.16/bin/mvn -q spring-boot:run)",
+      "Bash(echo \"PID=$!\")",
+      "Bash(timeout 90 bash -c 'until grep -q -E '\\\\''Started .*Application|APPLICATION FAILED TO START|ERROR'\\\\'' \"/c/Users/labc/AppData/Local/Temp/claude/C--Users-labc-Downloads-semana8/04b85549-fd29-4427-a557-e2583836765d/scratchpad/logs/customerms.log\" 2>/dev/null; do sleep 2; done')",
+      "Bash(timeout 90 bash -c 'until grep -q -E '\\\\''Started .*Application|APPLICATION FAILED TO START|ERROR'\\\\'' \"/c/Users/labc/AppData/Local/Temp/claude/C--Users-labc-Downloads-semana8/04b85549-fd29-4427-a557-e2583836765d/scratchpad/logs/productms.log\" 2>/dev/null; do sleep 2; done')",
+      "Bash(timeout 90 bash -c 'until grep -q -E '\\\\''Started .*Application|APPLICATION FAILED TO START|ERROR'\\\\'' \"/c/Users/labc/AppData/Local/Temp/claude/C--Users-labc-Downloads-semana8/04b85549-fd29-4427-a557-e2583836765d/scratchpad/logs/notificationms.log\" 2>/dev/null; do sleep 2; done')",
+      "Bash(timeout 90 bash -c 'until grep -q -E '\\\\''Started .*Application|APPLICATION FAILED TO START|ERROR'\\\\'' \"/c/Users/labc/AppData/Local/Temp/claude/C--Users-labc-Downloads-semana8/04b85549-fd29-4427-a557-e2583836765d/scratchpad/logs/orderms.log\" 2>/dev/null; do sleep 2; done')",
+      "Bash(curl *)",
+      "Bash(echo \"grep_exit=$?\")",
+      "Bash(git -C \"/c/Users/labc/Downloads/semana8\" rev-parse --is-inside-work-tree)"
+    ]
+  }
+}
